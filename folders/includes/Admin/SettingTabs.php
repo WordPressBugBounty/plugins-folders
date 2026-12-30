@@ -25,6 +25,7 @@ class SettingTabs {
         add_action( 'folders_customization_tab', array( $this, 'folders_customization_tab' ) );
         add_action( 'folders_users_tab', array( $this, 'folders_users_tab' ) );
         add_action( 'folders_notifications_tab', array( $this, 'folders_notifications_tab' ) );
+        add_action( 'folders_logs_tab', array( $this, 'folders_logs_tab' ) );
         add_action( 'folders_maintenance_tab', array( $this, 'folders_maintenance_tab' ) );
         add_action( 'folders_active_tab', array( $this, 'folders_active_tab' ), 10, 1 );
     }
@@ -37,7 +38,7 @@ class SettingTabs {
      */
     public function folders_active_tab($tab = '') {
         $tab = isset( $_GET['tab'] ) ? sanitize_text_field( $_GET['tab'] ) : 'general-settings';
-        if(in_array($tab, array('general-settings', 'customize-folders', 'user-restrictions', 'notifications', 'tools-and-maintenance', 'manage-folders-plan'))) {
+        if(in_array($tab, array('general-settings', 'customize-folders', 'user-restrictions', 'notifications', 'logs', 'tools-and-maintenance', 'manage-folders-plan'))) {
             return $tab;
         }
         return 'general-settings';
@@ -77,6 +78,15 @@ class SettingTabs {
      */
     public function folders_notifications_tab() {
         include_once FOLDERS_TEMPLATE_DIR . 'settings/notifications.php';
+    }
+
+    /**
+     * Render the logs settings tab (Pro feature preview).
+     *
+     * @return void
+     */
+    public function folders_logs_tab() {
+        include_once FOLDERS_TEMPLATE_DIR . 'settings/logs.php';
     }
 
     /**

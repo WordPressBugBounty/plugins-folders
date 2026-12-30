@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Folders
  * Description: Organize your Media library, Pages, and Posts into folders. You can easily drag and drop items into directories and change the folders tree view.
- * Version: 3.3.2
+ * Version: 3.3.3
  * Author: Premio
  * Author URI: https://premio.io/downloads/folders/
  * Text Domain: folders
@@ -15,14 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'FOLDERS_VERSION', '3.3.2');
+define( 'FOLDERS_VERSION', '3.3.3');
 const FOLDERS_FILE = __FILE__;
 define( 'FOLDERS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FOLDERS_PLUGIN_BASE', plugin_basename( FOLDERS_FILE ) );
 const FOLDERS_TEMPLATE_DIR = FOLDERS_PLUGIN_DIR . 'templates' . DIRECTORY_SEPARATOR;
 define( 'FOLDERS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 const FOLDERS_IMAGE_URL = FOLDERS_PLUGIN_URL . "assets/images/";
-const IS_FOLDER_DEVELOPER_MODE = true;
 if (!defined("WCP_DS")) {
     define("WCP_DS", DIRECTORY_SEPARATOR);
 }

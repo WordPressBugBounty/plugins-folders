@@ -9,11 +9,12 @@ $menu_items = [
     'customize-folders' => esc_html__( "Customize Folders", "folders" ),
     'user-restrictions' => esc_html__( "User Restrictions", "folders" ),
     'notifications' => esc_html__( "Notifications", "folders" ),
+    'logs' => esc_html__( "Logs", "folders" ),
     'tools-and-maintenance' => esc_html__( "Tools & Maintenance", "folders" )
 ];
 ?>
 <div class="max-w-[1080px] mx-auto pt-0 relative mt-6">
-    <div class="flex flex-wrap items-center justify-between gap-2 sticky top-0 sm:top-8 z-[99] bg-[#f0f0f1] bg-white rounded shadow px-4 py-4">
+    <div id="folders-settings-header" class="flex flex-wrap items-center justify-between gap-2 sticky top-0 sm:top-8 z-[99] bg-[#f0f0f1] bg-white rounded shadow px-4 py-4">
         <div class="flex items-center gap-2.5">
             <svg class="w-12 h-auto" width="51" height="43" viewBox="0 0 51 43" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4.65329 13.305C5.22728 18.1698 6.18386 25.2326 6.62612 32.1046C6.76051 34.1927 8.07047 36.1016 10.9937 35.8609C13.917 35.6201 32.1774 34.3517 36.1254 34.1928C40.0734 34.0338 40.1154 32.0221 40.2664 30.5762C40.4174 29.1303 40.1209 16.3644 40.1043 13.305C40.0878 10.2455 38.0803 10.0023 36.5317 9.94977C34.9832 9.89726 21.9301 11.4155 20.7734 10.9083C19.6167 10.4011 17.5675 8.30538 16.8655 8.19008C16.1635 8.07477 10.5449 8.61189 7.96321 8.87991C5.38151 9.14793 4.3655 10.8658 4.65329 13.305Z" fill="#F4A261"/>
@@ -36,7 +37,7 @@ $menu_items = [
             <div class="font-bold text-primary text-2xl"><?php esc_html_e("Folders", 'folders'); ?></div>
         </div>
         <div class="flex items-center gap-2">
-            <button type="button" id="folders-submit-button" class="form-button bg-primary text-white py-2 px-4 rounded-lg text-base! flex items-center gap-2">
+            <button type="button" id="folders-submit-button" class="<?php echo esc_attr( in_array( $active_tab, array( 'general-settings', 'customize-folders' ), true ) ? '' : 'hidden ' ); ?>form-button bg-primary text-white py-2 px-4 rounded-lg text-base! flex items-center gap-2">
                 <span class="folders-loader w-5! h-5!"></span>
                 <svg class="default-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M15.8333 17.5H4.16667C3.72464 17.5 3.30072 17.3244 2.98816 17.0118C2.67559 16.6993 2.5 16.2754 2.5 15.8333V4.16667C2.5 3.72464 2.67559 3.30072 2.98816 2.98816C3.30072 2.67559 3.72464 2.5 4.16667 2.5H13.3333L17.5 6.66667V15.8333C17.5 16.2754 17.3244 16.6993 17.0118 17.0118C16.6993 17.3244 16.2754 17.5 15.8333 17.5Z" stroke="white" stroke-width="2.08" stroke-linecap="round" stroke-linejoin="round"/>
@@ -50,8 +51,25 @@ $menu_items = [
     <div class="bg-white rounded shadow p-6 mt-6 relative">
         <div class="pb-3 mb-5 font-semibold text-xl text-grey border-b border-grey200"><?php esc_html_e('Folders Settings', 'folders'); ?></div>
         <div class="flex flex-col lg:flex-row gap-5 relative items-start">
-            <div class="w-full pb-2 lg:pb-0 lg:w-[210px] block sticky top-26.5 bg-white z-[9] border-b border-grey200 lg:border-transparent">
-                <div id="folders-tab-menu" class="flex flex-row flex-wrap lg:flex-nowrap lg:flex-col gap-0.5 [&>a]:block [&>a]:rounded-r-lg [&>a]:py-3 [&>a]:px-4 [&>a]:text-base! [&>a]:border-l-[2px] [&>a]:border-white [&>a]:border-solid [&>a]:bg-grey100 [&>a]:text-grey! [&>a]:font-medium [&>a:hover]:bg-primary/4 [&>a:hover]:text-primary! [&>a:hover:not(.active)]:border-transparent! [&>a:focus-visible]:bg-primary/4 [&>a.active]:bg-primary/4 lg:[&>a.active]:border-primary! [&>a.active]:text-primary!">
+            <div id="folders-tab-wrapper" class="w-full pb-2 lg:pb-0 lg:w-[210px] block sticky top-26.5 bg-white z-[9] border-b border-grey200 lg:border-transparent">
+                <?php
+                // Small screens: the tab menu is a dropdown instead of a sidebar.
+                $mobile_tabs     = $menu_items;
+                $mobile_plan_url = '';
+                if ( \Folders\Admin\Settings::get_field_settings( 'general_settings', 'show_folder_in_settings' ) ) {
+                    $mobile_tabs['manage-folders-plan'] = esc_html__( 'Upgrade to Pro', 'folders' );
+                    $mobile_plan_url                    = \Folders\Admin\Settings::get_setting_page_url() . '&tab=manage-folders-plan';
+                }
+                ?>
+                <div class="lg:hidden">
+                    <label for="folders-tab-select" class="sr-only"><?php esc_html_e( 'Settings section', 'folders' ); ?></label>
+                    <select id="folders-tab-select" class="w-full border rounded-lg! border-solid border-grey300! px-3! h-11! text-base! text-grey900! bg-white! focus-visible:border-grey500! hover:border-grey500!">
+                        <?php foreach ( $mobile_tabs as $mobile_slug => $mobile_title ) { ?>
+                            <option value="<?php echo esc_attr( $mobile_slug ); ?>" <?php echo 'manage-folders-plan' === $mobile_slug ? 'data-url="' . esc_url( $mobile_plan_url ) . '"' : ''; ?> <?php selected( $active_tab, $mobile_slug ); ?>><?php echo esc_html( $mobile_title ); ?></option>
+                        <?php } ?>
+                    </select>
+                </div>
+                <div id="folders-tab-menu" class="max-lg:hidden flex flex-row flex-wrap lg:flex-nowrap lg:flex-col gap-0.5 [&>a]:block [&>a]:rounded-r-lg [&>a]:py-3 [&>a]:px-4 [&>a]:text-base! [&>a]:border-l-[2px] [&>a]:border-white [&>a]:border-solid [&>a]:bg-grey100 [&>a]:text-grey! [&>a]:font-medium [&>a:hover]:bg-primary/4 [&>a:hover]:text-primary! [&>a:hover:not(.active)]:border-transparent! [&>a:focus-visible]:bg-primary/4 [&>a.active]:bg-primary/4 lg:[&>a.active]:border-primary! [&>a.active]:text-primary!">
                     <?php foreach ($menu_items as $menu_slug => $menu_item) { ?>
                         <a href="#<?php echo esc_attr($menu_slug); ?>" class="<?php echo esc_attr($menu_slug == $active_tab ? 'active' : '') ?>"><?php echo esc_html($menu_item) ?></a>
                     <?php }
@@ -64,12 +82,13 @@ $menu_items = [
 
                 </div>
             </div>
-            <div class="flex-1 lg:border-l lg:border-grey200 lg:pl-5 rtl:pl-0 rtl:pr-5 rtl:lg:border-0 rtl:lg:border-r">
+            <div class="flex-1 min-w-0 lg:border-l lg:border-grey200 lg:pl-5 rtl:pl-0 rtl:pr-5 rtl:lg:border-0 rtl:lg:border-r">
                 <?php
                 do_action('folders_settings_tab');
                 do_action('folders_customization_tab');
                 do_action('folders_users_tab');
                 do_action('folders_notifications_tab');
+                do_action('folders_logs_tab');
                 do_action('folders_maintenance_tab');
                 ?>
             </div>

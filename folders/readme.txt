@@ -3,7 +3,7 @@ Contributors: galdub, tomeraharon, premio
 Tags: folder, folders, replace media, pages folders, media library
 Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 3.3.2
+Stable tag: 3.3.3
 Plugin URI: https://premio.io/downloads/folders/
 License: GPLv3
 
@@ -223,6 +223,11 @@ Just follow our <a href="https://premio.io/wordpress-premio-pro-version-installa
 A live demo for the Folders plugin is available at <a href="https://demo.premio.io/folders/?utm_source=wordpressorg" target="_blank" title="Premio.io demo site">Premio's demo site</a>.
 
 == Changelog ==
+
+= 3.3.3 =
+Added an activity log to track user actions across folders and content (Pro version).
+Improved folder display in the WordPress menu, including empty folders containing subfolders (Pro version).
+Fixed a compatibility issue with the Spectra Image Gallery block.
 
 = 3.3.2 =
 Fixed a missing folder sidebar in the media picker and improved its layout on mobile.
